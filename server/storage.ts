@@ -49,6 +49,8 @@ export class MemStorage implements IStorage {
       ...insertLog,
       id,
       timestamp: new Date(),
+      responseTime: insertLog.responseTime || null,
+      statusCode: insertLog.statusCode || null,
     };
     this.apiLogs.set(id, log);
     return log;
